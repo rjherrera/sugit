@@ -86,7 +86,7 @@ export function renderStatus(state: RepoState): RenderResult {
 
   // Help line
   addLine(
-    `  [s]tage  [u]nstage  [S]tage all  [U]nstage all  [o]pen  [tab] next  [r]efresh`,
+    `  [s]tage  [u]nstage  [S]tage all  [U]nstage all  [o]pen  [e] diff  [f] diff all  [F] diff cached  [c]ommit  [tab] next  [r]efresh`,
     { type: 'help' }
   );
 

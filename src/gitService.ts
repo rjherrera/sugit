@@ -326,6 +326,22 @@ export class GitService {
     await this.repository.status();
   }
 
+  async getDiff(): Promise<string> {
+    const { stdout } = await execFileAsync('git', ['diff'], { cwd: this.root });
+    return stdout;
+  }
+
+  async getDiffCached(): Promise<string> {
+    const { stdout } = await execFileAsync('git', ['diff', '--cached'], { cwd: this.root });
+    return stdout;
+  }
+
+  async commit(message: string): Promise<void> {
+    if (!this.repository) { return; }
+    await execFileAsync('git', ['commit', '-m', message], { cwd: this.root });
+    await this.repository.status();
+  }
+
   dispose(): void {
     this.stateChangeDisposable?.dispose();
     this._onDidChange.dispose();

@@ -7,6 +7,8 @@ import { LineMap } from './lineMap';
 import { createStageCommands } from './commands/stage';
 import { createNavigationCommands } from './commands/navigation';
 import { createOpenCommand } from './commands/open';
+import { createDiffCommands } from './commands/diff';
+import { createCommitCommand } from './commands/commit';
 
 let currentLineMap: LineMap | undefined;
 let statusUri: vscode.Uri;
@@ -78,8 +80,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   const stageCommands = createStageCommands(gitService, getLineMap, refresh);
   const navCommands = createNavigationCommands(getLineMap);
   const openCommand = createOpenCommand(gitService, getLineMap);
+  const diffCommands = createDiffCommands(gitService, getLineMap, contentProvider);
+  const commitCommand = createCommitCommand(gitService, () => refresh());
 
-  context.subscriptions.push(...stageCommands, ...navCommands, openCommand);
+  context.subscriptions.push(...stageCommands, ...navCommands, openCommand, ...diffCommands, commitCommand);
 
   // Refresh command
   context.subscriptions.push(

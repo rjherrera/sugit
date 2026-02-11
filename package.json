@@ -56,6 +56,22 @@
       {
         "command": "sugit.refresh",
         "title": "Sugit: Refresh"
+      },
+      {
+        "command": "sugit.diffFile",
+        "title": "Sugit: Diff File"
+      },
+      {
+        "command": "sugit.diffAll",
+        "title": "Sugit: Diff All Unstaged"
+      },
+      {
+        "command": "sugit.diffAllCached",
+        "title": "Sugit: Diff All Staged"
+      },
+      {
+        "command": "sugit.commit",
+        "title": "Sugit: Commit"
       }
     ],
     "keybindings": [
@@ -102,6 +118,26 @@
       {
         "command": "sugit.refresh",
         "key": "r",
+        "when": "editorTextFocus && editorLangId == 'sugit'"
+      },
+      {
+        "command": "sugit.diffFile",
+        "key": "e",
+        "when": "editorTextFocus && editorLangId == 'sugit'"
+      },
+      {
+        "command": "sugit.diffAll",
+        "key": "f",
+        "when": "editorTextFocus && editorLangId == 'sugit'"
+      },
+      {
+        "command": "sugit.diffAllCached",
+        "key": "shift+f",
+        "when": "editorTextFocus && editorLangId == 'sugit'"
+      },
+      {
+        "command": "sugit.commit",
+        "key": "c",
         "when": "editorTextFocus && editorLangId == 'sugit'"
       }
     ],
