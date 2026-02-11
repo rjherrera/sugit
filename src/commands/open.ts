@@ -16,15 +16,7 @@ export function createOpenCommand(
     const info = lineMap.getLineInfo(line);
     if (!info?.file) { return; }
 
-    const filePath = vscode.Uri.file(`${gitService.root}/${info.file.path}`);
-    try {
-      const doc = await vscode.workspace.openTextDocument(filePath);
-      await vscode.window.showTextDocument(doc, {
-        preview: false,
-        viewColumn: vscode.ViewColumn.Active,
-      });
-    } catch (e: any) {
-      vscode.window.showErrorMessage(`sugit: Cannot open ${info.file.path}: ${e.message}`);
-    }
+    const fileUri = vscode.Uri.file(`${gitService.root}/${info.file.path}`);
+    await vscode.commands.executeCommand('vscode.open', fileUri);
   });
 }
