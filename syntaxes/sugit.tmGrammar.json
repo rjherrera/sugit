@@ -1,0 +1,97 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "sugit",
+  "scopeName": "source.sugit",
+  "patterns": [
+    { "include": "#header" },
+    { "include": "#sectionHeader" },
+    { "include": "#helpLine" },
+    { "include": "#fileLine" },
+    { "include": "#commitLine" }
+  ],
+  "repository": {
+    "header": {
+      "patterns": [
+        {
+          "match": "^\\s+(ROOT|BRANCH|HEAD):\\s+(.*)$",
+          "captures": {
+            "1": { "name": "keyword.other.sugit" },
+            "2": { "name": "string.unquoted.sugit" }
+          }
+        }
+      ]
+    },
+    "sectionHeader": {
+      "patterns": [
+        {
+          "match": "^\\s+(UNSTAGED CHANGES|STAGED CHANGES|UNTRACKED FILES|RECENT COMMITS)(\\s+\\(\\d+\\))?",
+          "captures": {
+            "1": { "name": "markup.heading.sugit" },
+            "2": { "name": "constant.numeric.sugit" }
+          }
+        }
+      ]
+    },
+    "fileLine": {
+      "patterns": [
+        {
+          "match": "^\\s+(M)\\s+(.+)$",
+          "captures": {
+            "1": { "name": "markup.changed.sugit" },
+            "2": { "name": "entity.name.filename.sugit" }
+          }
+        },
+        {
+          "match": "^\\s+(A)\\s+(.+)$",
+          "captures": {
+            "1": { "name": "markup.inserted.sugit" },
+            "2": { "name": "entity.name.filename.sugit" }
+          }
+        },
+        {
+          "match": "^\\s+(D)\\s+(.+)$",
+          "captures": {
+            "1": { "name": "markup.deleted.sugit" },
+            "2": { "name": "entity.name.filename.sugit" }
+          }
+        },
+        {
+          "match": "^\\s+(\\?)\\s+(.+)$",
+          "captures": {
+            "1": { "name": "comment.sugit" },
+            "2": { "name": "entity.name.filename.sugit" }
+          }
+        },
+        {
+          "match": "^\\s+([RCUO])\\s+(.+)$",
+          "captures": {
+            "1": { "name": "markup.changed.sugit" },
+            "2": { "name": "entity.name.filename.sugit" }
+          }
+        }
+      ]
+    },
+    "commitLine": {
+      "patterns": [
+        {
+          "match": "^\\s+([0-9a-f]{7,})\\s+(.*)$",
+          "captures": {
+            "1": { "name": "constant.other.hash.sugit" },
+            "2": { "name": "string.unquoted.sugit" }
+          }
+        }
+      ]
+    },
+    "helpLine": {
+      "patterns": [
+        {
+          "match": "\\[(\\w)\\](\\w+)",
+          "captures": {
+            "1": { "name": "support.function.sugit" },
+            "2": { "name": "support.function.sugit" }
+          }
+        }
+      ]
+    }
+  }
+}
