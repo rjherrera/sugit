@@ -81,7 +81,7 @@
       },
       {
         "command": "sugit.openFile",
-        "key": "enter",
+        "key": "o",
         "when": "editorTextFocus && editorLangId == 'sugit'"
       },
       {
