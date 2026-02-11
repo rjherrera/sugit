@@ -32,6 +32,19 @@ export function renderStatus(state: RepoState): RenderResult {
   }
   addBlank();
 
+  // Recent commits
+  addLine(`  RECENT COMMITS`, {
+    type: 'commits',
+    sectionHeaderLine: true,
+  });
+  for (const commit of state.recentCommits) {
+    addLine(`    ${commit.hash} ${commit.message}`, {
+      type: 'commits',
+      commit,
+    });
+  }
+  addBlank();
+
   // Unstaged changes
   addLine(`  UNSTAGED CHANGES (${state.unstaged.length})`, {
     type: 'unstaged',
@@ -71,22 +84,9 @@ export function renderStatus(state: RepoState): RenderResult {
   }
   addBlank();
 
-  // Recent commits
-  addLine(`  RECENT COMMITS`, {
-    type: 'commits',
-    sectionHeaderLine: true,
-  });
-  for (const commit of state.recentCommits) {
-    addLine(`    ${commit.hash} ${commit.message}`, {
-      type: 'commits',
-      commit,
-    });
-  }
-  addBlank();
-
   // Help line
   addLine(
-    `  [s]tage  [u]nstage  [S]tage all  [U]nstage all  [enter] open  [tab] next  [r]efresh`,
+    `  [s]tage  [u]nstage  [S]tage all  [U]nstage all  [o]pen  [tab] next  [r]efresh`,
     { type: 'help' }
   );
 
